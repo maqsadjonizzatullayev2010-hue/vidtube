@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VidTube – YouTube Clone Demo</title>
+    <meta name="description" content="A responsive YouTube-style demo built with HTML5, CSS3 and vanilla JavaScript." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Inline favicon (no extra request, avoids a 404 in the console) -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff0000'/%3E%3Cpath d='M9.5 7.5v9l7-4.5z' fill='white'/%3E%3C/svg%3E" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ========================= HEADER ========================= -->
+    <header class="header">
+        <div class="header-left">
+            <button class="icon-btn" id="menuBtn" aria-label="Toggle sidebar">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+                </svg>
+            </button>
+            <a class="logo" href="#" id="logo" aria-label="VidTube home">
+                <svg class="logo-mark" viewBox="0 0 32 24" aria-hidden="true">
+                    <rect width="32" height="24" rx="7" fill="#ff0000" />
+                    <path d="M13 7v10l8.5-5z" fill="#fff" />
+                </svg>
+                <span class="logo-text">VidTube</span>
+            </a>
+        </div>
+
+        <form class="search" id="searchForm" role="search" autocomplete="off">
+            <div class="search-field">
+                <input type="search" id="searchInput" placeholder="Search videos or channels" aria-label="Search" />
+                <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                </button>
+            </div>
+            <button type="submit" class="search-btn" aria-label="Search">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                </svg>
+            </button>
+        </form>
+
+        <div class="header-right">
+            <div class="notif-wrap">
+                <button class="icon-btn" id="notifBtn" aria-label="Notifications" aria-haspopup="true">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                    </svg>
+                    <span class="badge-dot" id="notifBadge">3</span>
+                </button>
+                <div class="dropdown" id="notifMenu" hidden>
+                    <div class="dropdown-head">Notifications</div>
+                    <ul id="notifList"></ul>
+                </div>
+            </div>
+
+            <button class="icon-btn" id="themeBtn" aria-label="Toggle light/dark theme" title="Toggle theme">
+                <!-- sun: shown in dark mode -->
+                <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+                <!-- moon: shown in light mode -->
+                <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                </svg>
+            </button>
+
+            <img class="avatar avatar-user"
+                src="https://ui-avatars.com/api/?name=You&background=ff0000&color=fff&bold=true&size=96"
+                alt="Your profile" width="32" height="32" />
+        </div>
+    </header>
+
+    <!-- ========================= SIDEBAR ========================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <nav>
+            <button class="nav-item active" data-section="home">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z" />
+                </svg><span>Home</span>
+            </button>
+            <button class="nav-item" data-section="shorts">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M10 14.65v-5.3L15 12l-5 2.65zm7.77-4.33c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25z" />
+                </svg><span>Shorts</span>
+            </button>
+            <button class="nav-item" data-section="subscriptions">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M4 8h16V6H4v2zm2-4h12V2H6v2zm14 6H4c-1.1 0-2 .9-2 2v7c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-7c0-1.1-.9-2-2-2zm-10 8v-6l5 3-5 3z" />
+                </svg><span>Subscriptions</span>
+                <em class="count" data-count="subscriptions"></em>
+            </button>
+
+            <hr class="divider" />
+            <h3 class="nav-heading">You</h3>
+
+            <button class="nav-item" data-section="library">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z" />
+                </svg><span>Library</span>
+            </button>
+            <button class="nav-item" data-section="history">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" />
+                </svg><span>History</span>
+            </button>
+            <button class="nav-item" data-section="later">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z" />
+                </svg><span>Watch Later</span>
+                <em class="count" data-count="later"></em>
+            </button>
+            <button class="nav-item" data-section="liked">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" />
+                </svg><span>Liked Videos</span>
+                <em class="count" data-count="liked"></em>
+            </button>
+        </nav>
+        <p class="sidebar-footer">VidTube demo · Built with HTML, CSS &amp; vanilla JS. Not affiliated with YouTube.</p>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- ========================= MAIN ========================= -->
+    <main class="main" id="main">
+
+        <!-- Category chips -->
+        <div class="chips-bar" id="chipsBar">
+            <div class="chips" id="chips" role="tablist" aria-label="Video categories">
+                <button class="chip active" data-cat="All">All</button>
+                <button class="chip" data-cat="Coding">Coding</button>
+                <button class="chip" data-cat="Gaming">Gaming</button>
+                <button class="chip" data-cat="Music">Music</button>
+                <button class="chip" data-cat="Trading">Trading</button>
+                <button class="chip" data-cat="Football">Football</button>
+                <button class="chip" data-cat="Live">Live</button>
+                <button class="chip" data-cat="Recently uploaded">Recently uploaded</button>
+            </div>
+        </div>
+
+        <!-- HOME VIEW -->
+        <section class="home-view" id="homeView">
+            <h1 class="section-title" id="sectionTitle" hidden></h1>
+            <div class="video-grid" id="videoGrid"></div>
+            <div class="empty" id="emptyState" hidden>
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                </svg>
+                <p id="emptyText">Nothing here yet.</p>
+            </div>
+        </section>
+
+        <!-- WATCH VIEW -->
+        <section class="watch" id="watchView" hidden>
+            <div class="watch-primary">
+                <div class="player">
+                    <video id="player" controls playsinline preload="metadata"></video>
+                    <div class="player-error" id="playerError" hidden>
+                        This sample video could not be loaded. Check your internet connection and try again.
+                    </div>
+                </div>
+
+                <h1 class="watch-title" id="watchTitle"></h1>
+
+                <div class="watch-bar">
+                    <div class="channel-row">
+                        <img class="avatar avatar-lg" id="wAvatar" alt="" width="40" height="40" />
+                        <div class="channel-text">
+                            <div class="channel-name"><span id="wChannel"></span>
+                                <svg class="verified" viewBox="0 0 24 24" aria-label="Verified">
+                                    <path
+                                        d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                </svg>
+                            </div>
+                            <div class="muted small" id="wSubs"></div>
+                        </div>
+                        <button class="btn btn-subscribe" id="subBtn">Subscribe</button>
+                    </div>
+
+                    <div class="actions">
+                        <div class="seg">
+                            <button class="seg-btn" id="likeBtn" aria-pressed="false">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" />
+                                </svg>
+                                <span id="likeCount">0</span>
+                            </button>
+                            <button class="seg-btn" id="dislikeBtn" aria-pressed="false" aria-label="Dislike">
+                                <svg class="flip" viewBox="0 0 24 24">
+                                    <path
+                                        d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button class="btn btn-ghost" id="laterBtn" aria-pressed="false">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z" />
+                            </svg>
+                            <span id="laterLabel">Save</span>
+                        </button>
+                        <button class="btn btn-ghost" id="shareBtn">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+                            </svg>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="desc clamped" id="descBox">
+                    <div class="desc-stats" id="descStats"></div>
+                    <p class="desc-text" id="descText"></p>
+                    <button class="desc-toggle" id="descToggle" type="button">Show more</button>
+                </div>
+
+                <section class="comments" aria-label="Comments">
+                    <h2 id="commentCount">Comments</h2>
+                    <form class="comment-form" id="commentForm" autocomplete="off">
+                        <img class="avatar"
+                            src="https://ui-avatars.com/api/?name=You&background=ff0000&color=fff&bold=true&size=96"
+                            alt="" width="40" height="40" />
+                        <div class="comment-fields">
+                            <input type="text" id="commentInput" placeholder="Add a comment…" maxlength="500"
+                                aria-label="Add a comment" />
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-text" id="commentCancel">Cancel</button>
+                                <button type="submit" class="btn btn-primary" id="commentSubmit"
+                                    disabled>Comment</button>
+                            </div>
+                        </div>
+                    </form>
+                    <ul class="comment-list" id="commentList"></ul>
+                </section>
+            </div>
+
+            <aside class="watch-secondary" aria-label="Up next">
+                <h2 class="up-next-title">Up next</h2>
+                <div id="upNext"></div>
+            </aside>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
